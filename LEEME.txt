@@ -1,0 +1,14 @@
+VITOLA · Experiencia web (portada + app de los dos proyectos)
+
+CÓMO VERLA
+- En el ordenador: descomprime la carpeta y abre index.html.
+- En internet: sube TODO el contenido de la carpeta a vuestro hosting (index.html en la raíz).
+
+CÓMO PONER LOS ENLACES DE LAS DEMOS Y LOS DOCUMENTOS PENDIENTES
+- Abre config.js con un editor de texto y pega las direcciones entre las comillas.
+- Para los 4 documentos pendientes: copia cada PDF en docs/vitorooms/ y escribe su ruta en "f",
+  por ejemplo  f: 'docs/vitorooms/proyecto-maestro.pdf'
+
+AVISO
+- Todo lo que se publique lo puede descargar cualquier visitante, incluidos los informes
+  internos. Si no deben ser públicos, hay que protegerlos con contraseña en el hosting.
