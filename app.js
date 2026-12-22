@@ -127,6 +127,22 @@ find.onclick=e=>{if(e.target===find||e.target.closest('a[href]'))find.hidden=tru
 $('.find-b').onclick=openFind;
 addEventListener('keydown',e=>{if(app.hidden)return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFind()}else if(e.key==='Escape'){if(!find.hidden)find.hidden=true;else if(!reader.hidden)location.hash=cur.split(' ')[0];else location.hash='#/'}});
 
+/* ---------- presentación editorial de proyectos ---------- */
+function enhance(p,t,a){
+ const w=$('.wrap',view);if(!w)return;view.dataset.section=t;
+ const visual=(src,alt)=>`<img src="${src}" alt="${alt}" loading="lazy">`;
+ const preview=(src,alt)=>`<div class="editorial-preview">${visual(src,alt)}</div>`;
+ if(t==='descubrir'||t==='inicio'){
+  const intro=$('.two',w);intro.classList.add('project-intro');
+  const room=p==='vitorooms';intro.insertAdjacentHTML('beforeend',`<div class="project-art">${visual(room?'media/floor-b.webp':'screens/ji/0.webp',room?'Plano de vivienda transformada':'Demostración de JiVitola')}<span>${room?'01 / PROYECTO INMOBILIARIO':'02 / ECOSISTEMA EMPRESARIAL'}</span></div>`);
+  if(!room){const svc=$('.svc',w);svc.innerHTML=`<a class="card" href="#/vitola/departamentos">${svg(I.grid)}<h3>Departamentos y procesos</h3><span>Explorar →</span></a><a class="card" href="#/vitola/ia">${svg(I.ia)}<h3>Arquitectura de inteligencia artificial</h3><span>Explorar →</span></a><a class="card" href="#/vitola/documentos">${svg(I.doc)}<h3>Documentación del proyecto</h3><span>Explorar →</span></a>`;}
+  w.insertAdjacentHTML('beforeend',`<section class="sec"><p class="kick">Exploración visual</p><h2>El proyecto <em>en pantalla.</em></h2><div class="showcase">${(room?[['web','Web pública','pantallas/web'],['crm','CRM','pantallas/crm'],['portal','Portal privado','pantallas/portal']]:[['ji','JiVitola Suite','departamentos/0'],['ji','Áreas de gestión','departamentos/4'],['ji','Dirección general','departamentos/7']]).map(([k,n,u],i)=>`<a href="#/${p}/${u}">${preview('screens/'+k+'/'+(room?0:[0,4,7][i])+'.webp',n)}<h3>${n} <span>↗</span></h3></a>`).join('')}</div></section>`);
+ }
+ if(t==='departamentos'&&a===undefined){$$('.apps a',w).forEach((el,i)=>{el.insertAdjacentHTML('afterbegin',preview('screens/ji/'+i+'.webp',DEPTS[i][0]));});}
+ if(t==='accesos'){$$('.links a',w).forEach((el,i)=>{const src=p==='vitola'?'screens/ji/0.webp':i===5?'screens/crm/0.webp':i===6?'screens/portal/0.webp':'screens/web/'+i+'.webp';el.insertAdjacentHTML('afterbegin',preview(src,'Vista de referencia del proyecto'));});}
+ if(t==='pantallas'){w.insertAdjacentHTML('afterbegin',`<div class="gallery-heading"><p class="kick">VITOROOMS / Diseño de producto</p><h1>Explora cada <em>pantalla.</em></h1></div>`);}
+ if(t==='ia'){w.insertAdjacentHTML('beforeend',`<div class="architecture-foot"><span>01 / Inteligencia</span><span>02 / Lógica empresarial</span><span>03 / Infraestructura</span></div>`);}
+}
 /* ---------- rutas ---------- */
 function route(){const [,p,tab,a,b]=location.hash.split('/'),hero=document.getElementById('h');
  if(!P[p]){if(!app.hidden){cleanup();cleanup=()=>{};closeReader();app.hidden=true;find.hidden=true;cur='';hero.inert=false;document.documentElement.style.overflow='';dispatchEvent(new Event('resize'))}return}
@@ -136,7 +152,7 @@ function route(){const [,p,tab,a,b]=location.hash.split('/'),hero=document.getEl
  $('#sw').innerHTML=Object.entries(P).map(([k,x])=>`<a href="#/${k}" class="${k===p?'on':''}">${x.n}</a>`).join('');
  $('.dock').innerHTML=P[p].tabs.map(([k,n,i])=>`<a href="#/${p}/${k}" class="${k===t?'on':''}" ${k===t?'aria-current="page"':''}>${svg(I[i])}<span>${n}</span></a>`).join('');
  const key=`#/${p}/${t} ${t==='documentos'?'':[a,b].join('/')}`;
- if(key!==cur){cleanup();cleanup=()=>{};cur=key;V[p+'/'+t](a,b);view.scrollTo({top:0,behavior:'instant'})}
+ if(key!==cur){cleanup();cleanup=()=>{};cur=key;V[p+'/'+t](a,b);enhance(p,t,a);view.scrollTo({top:0,behavior:'instant'})}
  if(isDoc)openReader(p,a);else if(!reader.hidden)closeReader();find.hidden=true}
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(a)origin={x:e.clientX+'px',y:e.clientY+'px'}},true);
 addEventListener('hashchange',route);route();
