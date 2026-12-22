@@ -5,7 +5,7 @@ const svg=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="$
 const I={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',calc:'M5 3h14v18H5zM8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0',screen:'M3 5h18v11H3zM8 20h8M12 16v4',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',link:'M14 5h5v5M19 5l-9 9M11 6H5v13h13v-6',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',ia:'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z',id:'M3 5h18v14H3zM8 12a2 2 0 100-4 2 2 0 000 4M5 16c0-3 6-3 6 0M14 10h5M14 14h5',globe:'M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18',users:'M9 11a3 3 0 100-6 3 3 0 000 6M3 19c0-7 12-7 12 0M16 11a2.5 2.5 0 100-5M17 13c3 0 4 3 4 6'};
 const P={
  vitorooms:{n:'VITOROOMS',tabs:[['descubrir','Descubrir','home'],['simulador','Simulador','calc'],['pantallas','Pantallas','screen'],['documentos','Documentos','doc'],['accesos','Demos','link']]},
- vitola:{n:'Vitola Global',tabs:[['inicio','Inicio','home'],['departamentos','Áreas','grid'],['ia','IA','ia'],['documentos','Documentos','doc'],['accesos','Accesos','link']]}};
+ vitola:{n:'VITOLA GLOBAL',tabs:[['inicio','Inicio','home'],['departamentos','Áreas','grid'],['ia','IA','ia'],['documentos','Documentos','doc'],['accesos','Accesos','link']]}};
 const DEPTS=[['Administración',6,29,'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'],['Colaboradores',7,32,I.users],['Legal',6,30,'M12 4v16M6 20h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z'],['Finanzas y facturación',7,34,'M18 6a7 7 0 100 12M4 10h9M4 14h9'],['Comercial y ventas',8,36,'M4 19l6-6 4 4 6-8M15 9h5v5'],['Atención al cliente',6,29,'M4 14v-2a8 8 0 0116 0v2M4 13h3v6H4zM17 13h3v6h-3z'],['Marketing y publicidad',6,30,'M4 10v4h3l9 5V5l-9 5zM19 9v6'],['Dirección general',5,28,'M12 3a9 9 0 100 18 9 9 0 000-18M15 9l-2 4-4 2 2-4z'],['Recursos humanos',7,34,I.id],['Gestión y control de oficinas',6,30,'M3 21V8h7v13M10 21V3h8v18M18 11h3v10M2 21h20M6 13h1M13 9h1'],['Informática y desarrollo',6,30,'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'],['Seguridad y control interno',9,45,'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4']];
 const R={crm:[693/438,268/438,166/438],web:[653/433,262/324,184/364],portal:[653/433,262/324,184/364]};
 const SETS={web:'Web pública',crm:'CRM',portal:'Portal privado'};
@@ -25,33 +25,22 @@ const V={};
 V['vitorooms/descubrir']=()=>{view.innerHTML=`<div class="wrap">
 <div class="two"><div><p class="kick">Inversión inmobiliaria · Alquiler por habitaciones</p><h1>Una vivienda.<br>Múltiples ingresos.<br><em>Tu oportunidad.</em></h1></div>
 <div><p class="lead">Participa en viviendas que transformamos para el alquiler por habitaciones. Descubre qué parte del beneficio mensual podrías recibir.</p><p style="margin-top:20px"><a class="go" href="#/vitorooms/simulador">Simular mi inversión <span>→</span></a></p></div></div>
-<div class="plan"><div class="film"><video muted playsinline preload="auto" poster="media/floor-a.webp" aria-label="Transformación del plano de una vivienda"><source src="media/floor.mp4" type="video/mp4"><source src="media/floor.webm" type="video/webm"></video>
-${[[22.5,1],[40,2],[61,3],[81,4]].map(([x,n])=>`<div class="tag" data-r="${n}" style="left:${x}%;top:17%">Habitación 0${n}<b>540 € <small>/mes</small></b></div>`).join('')}
-<div class="tag sum" data-r="5" style="left:50%;top:2%">Neto mensual estimado<b>2.160 €</b></div></div>
-<div class="rooms">${[1,2,3,4].map(n=>`<div data-r="${n}">Hab. 0${n}<b>540 €</b></div>`).join('')}<div class="sum" data-r="5">Neto mensual estimado<b>2.160 €</b></div></div>
-<div class="bar"><button class="rnd" aria-label="Reproducir">↻</button><input type="range" min="0" max="1000" value="0" aria-label="Fase de la transformación"></div>
-<div class="stages"><span>1/3 · Estado inicial</span><span>2/3 · Transformación</span><span>3/3 · Resultado</span></div></div>
-<p class="note">Simulación ilustrativa. No es una oferta: rentabilidad y capital no garantizados.</p>
+<div class="exact-hero"><iframe src="original-hero/index.html" title="Hero original Vitola Rooms" allow="autoplay; fullscreen" loading="eager"></iframe></div><p><a class="go" href="original-hero/index.html" target="_blank" rel="noopener">Abrir hero original ↗</a></p>
 <section class="sec"><h2>Del inmueble <em>al alquiler.</em></h2><div class="rail">${[['Seleccionar','Análisis del inmueble, inversión financiera y demanda.'],['Transformar','Viabilidad, presupuesto, planos y ejecución de la obra.'],['Explotar','Publicación, alquiler individual y seguimiento.'],['Gestionar','Cobros, gastos, mantenimiento e información.']].map(([t,d],i)=>`<article class="card step"><b>0${i+1}</b><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></section>
 <section class="sec"><h2>El proyecto, <em>en cifras.</em></h2>${bento([[95,'Funcionalidades identificadas','hi'],[139,'Pantallas principales'],[417,'Diseños adaptados','w2'],[9,'Áreas de gestión en el CRM'],[5,'Perfiles del portal privado'],[7,'Módulos de gestión de IA'],[858,'Permisos de referencia'],[823,'Criterios de aceptación','w2'],[221,'Páginas de documentación','w2 hi']])}</section></div>`;
- const v=$('video',view),r=$('input',view),tags=$$('[data-r]',view),st=$$('.stages span',view);let raf;
- const paint=()=>{const p=v.duration?v.currentTime/v.duration:0;r.value=p*1000;r.style.setProperty('--v',p*100+'%');tags.forEach(t=>t.classList.toggle('on',p>[.34,.5,.66,.82,.93][t.dataset.r-1]));st.forEach((s,i)=>s.classList.toggle('on',i===(p<.12?0:p<.93?1:2)))};
- const loop=()=>{paint();raf=requestAnimationFrame(loop)};loop();
- const play=()=>{v.currentTime=0;v.playbackRate=1.15;v.play().catch(()=>{})};
- $('.bar button',view).onclick=play;r.oninput=()=>{v.pause();if(v.duration)v.currentTime=r.value/1000*(v.duration-.05)};
- const t=still?0:setTimeout(play,700);cleanup=()=>{cancelAnimationFrame(raf);clearTimeout(t)};count()};
+ count()};
 
 V['vitorooms/simulador']=()=>{view.innerHTML=`<div class="wrap"><p class="kick">Escenario ilustrativo · 7,2 % anual estimado · 4 habitaciones · 2.160 €/mes netos</p><h1>Haz tus <em>números.</em></h1>
 <div class="sim"><div class="card"><label for="amt">Tu aportación</label><div class="amt"><input id="amt" type="number" inputmode="numeric" min="1000" max="100000" step="100" value="10000"><span>€</span></div><input type="range" min="1000" max="100000" step="500" value="10000" aria-label="Aportación"><div class="chips">${[5000,10000,25000,50000].map(n=>`<button data-a="${n}">${eur(n,0)}</button>`).join('')}</div></div>
 <div class="card res"><span>Tu beneficio mensual estimado</span><div class="big" id="mo" aria-live="polite"></div><p id="yr"></p></div>
-<div class="card cells"><h3>Tu parte del inmueble</h3><p class="note" style="margin-top:6px">Cada cuadro son 1.000 € de un capital de proyecto de 360.000 €.</p><div class="grid360">${'<i></i>'.repeat(360)}</div></div></div>
+<div class="card cells"><h3>Tu parte del inmueble</h3><p class="note" style="margin-top:6px">Capital ilustrativo del proyecto: 360.000 €.</p><div class="investment-ring"><strong id="share"></strong><small>Participación ilustrativa</small></div></div></div>
 <p class="note">Simulación basada en un escenario de demostración: capital del proyecto 360.000 €, inferido de las cifras de la demo. Los 540 € por habitación son una atribución uniforme ilustrativa del neto total, no rentas reales. Importes antes de impuestos personales. Rentabilidad y capital no garantizados: existe riesgo de pérdida e iliquidez.</p></div>`;
  const n=$('#amt'),fit=()=>n.style.width=(n.value.length||1)+.4+'ch',r=$('input[type=range]',view),c=$$('.grid360 i',view);
- const up=(a,from)=>{a=Math.max(0,Math.min(100000,a||0));if(from!==n)n.value=a;fit();r.value=a;r.style.setProperty('--v',Math.max(0,(a-1000)/990)+'%');$('#mo').textContent=eur(a*.006);$('#yr').textContent=`${eur(a*.072)} al año · ${(a/3600).toLocaleString('es-ES',{maximumFractionDigits:2})} % de participación`;c.forEach((e,i)=>e.classList.toggle('on',i<Math.round(a/1000)));$$('[data-a]',view).forEach(b=>b.classList.toggle('on',+b.dataset.a===a))};
+ const up=(a,from)=>{a=Math.max(0,Math.min(100000,a||0));if(from!==n)n.value=a;fit();r.value=a;r.style.setProperty('--v',Math.max(0,(a-1000)/990)+'%');$('#mo').textContent=eur(a*.006);$('#yr').textContent=`${eur(a*.072)} al año · ${(a/3600).toLocaleString('es-ES',{maximumFractionDigits:2})} % de participación`;$('.investment-ring',view).style.setProperty('--share',a/3600+'%');$('#share').textContent=(a/3600).toLocaleString('es-ES',{maximumFractionDigits:2})+' %';$$('[data-a]',view).forEach(b=>b.classList.toggle('on',+b.dataset.a===a))};
  r.oninput=()=>up(+r.value,r);n.oninput=()=>up(+n.value,n);n.onchange=()=>up(Math.max(1000,+n.value));$$('[data-a]',view).forEach(b=>b.onclick=()=>up(+b.dataset.a));up(10000)};
 
 let dev=innerWidth<640?'m':'d';
-V['vitorooms/pantallas']=(set,idx)=>{set=D[set]?set:'web';let i=Math.min(D[set].length-1,Math.max(0,+idx||0)),area='';
+V['vitorooms/pantallas']=(set,idx)=>{if(!set||set==='web'||set==='real'){view.innerHTML=`<div class="wrap"><p class="kick">Webs publicadas</p><h1>Explora las <em>webs reales.</em></h1><div class="tools"><div class="seg"><a class="on" href="#/vitorooms/pantallas/real">Webs reales</a><a href="#/vitorooms/pantallas/crm">CRM · Maquetas</a><a href="#/vitorooms/pantallas/portal">Portal · Maquetas</a></div></div><div class="links">${[1,2,3,4,5].map(i=>`<a class="card live" href="${L['web'+i]}" target="_blank" rel="noopener"><figure class="demo-shot"><img src="media/demos/${i}.png" alt="Demo ${i}"></figure><div><h3>Demo ${i} ↗</h3><small>Abrir web real y navegar por sus páginas</small></div></a>`).join('')}</div></div>`;return}set=D[set]?set:'crm';let i=Math.min(D[set].length-1,Math.max(0,+idx||0)),area='';
  const list=D[set],areas=[...new Set(list.map(s=>s[1]))];
  view.innerHTML=`<div class="wrap"><div class="tools"><div class="seg">${Object.entries(SETS).map(([k,n])=>`<a href="#/vitorooms/pantallas/${k}" class="${k===set?'on':''}">${n} · ${D[k].length}</a>`).join('')}</div><div class="seg" id="dv">${[['d','Ordenador'],['t','Tablet'],['m','Móvil']].map(([k,n])=>`<button data-d="${k}">${n}</button>`).join('')}</div></div>
 ${areas.length>1?`<div class="seg" id="ar" style="margin-bottom:12px;width:fit-content"><button data-a="">Todas</button>${areas.map(a=>`<button data-a="${a}">${a}</button>`).join('')}</div>`:''}
@@ -127,21 +116,16 @@ find.onclick=e=>{if(e.target===find||e.target.closest('a[href]'))find.hidden=tru
 $('.find-b').onclick=openFind;
 addEventListener('keydown',e=>{if(app.hidden)return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFind()}else if(e.key==='Escape'){if(!find.hidden)find.hidden=true;else if(!reader.hidden)location.hash=cur.split(' ')[0];else location.hash='#/'}});
 
-/* ---------- presentación editorial de proyectos ---------- */
-function enhance(p,t,a){
- const w=$('.wrap',view);if(!w)return;view.dataset.section=t;
- const visual=(src,alt)=>`<img src="${src}" alt="${alt}" loading="lazy">`;
- const preview=(src,alt)=>`<div class="editorial-preview">${visual(src,alt)}</div>`;
+function editorial(p,t,a){
+ const w=$('.wrap',view);if(!w)return;
  if(t==='descubrir'||t==='inicio'){
-  const intro=$('.two',w);intro.classList.add('project-intro');
-  const room=p==='vitorooms';intro.insertAdjacentHTML('beforeend',`<div class="project-art">${visual(room?'media/floor-b.webp':'screens/ji/0.webp',room?'Plano de vivienda transformada':'Demostración de JiVitola')}<span>${room?'01 / PROYECTO INMOBILIARIO':'02 / ECOSISTEMA EMPRESARIAL'}</span></div>`);
-  if(!room){const svc=$('.svc',w);svc.innerHTML=`<a class="card" href="#/vitola/departamentos">${svg(I.grid)}<h3>Departamentos y procesos</h3><span>Explorar →</span></a><a class="card" href="#/vitola/ia">${svg(I.ia)}<h3>Arquitectura de inteligencia artificial</h3><span>Explorar →</span></a><a class="card" href="#/vitola/documentos">${svg(I.doc)}<h3>Documentación del proyecto</h3><span>Explorar →</span></a>`;}
-  w.insertAdjacentHTML('beforeend',`<section class="sec"><p class="kick">Exploración visual</p><h2>El proyecto <em>en pantalla.</em></h2><div class="showcase">${(room?[['web','Web pública','pantallas/web'],['crm','CRM','pantallas/crm'],['portal','Portal privado','pantallas/portal']]:[['ji','JiVitola Suite','departamentos/0'],['ji','Áreas de gestión','departamentos/4'],['ji','Dirección general','departamentos/7']]).map(([k,n,u],i)=>`<a href="#/${p}/${u}">${preview('screens/'+k+'/'+(room?0:[0,4,7][i])+'.webp',n)}<h3>${n} <span>↗</span></h3></a>`).join('')}</div></section>`);
+ const metrics=$('.bento',w);if(metrics){[...metrics.children].slice(4).forEach(e=>e.remove());metrics.classList.add('metric-row');}
+ const room=p==='vitorooms';const images=room?['media/hero-real.jpg','media/floor-b.webp','screens/crm/0.webp','covers/web-publica.webp','media/demos/3.png']:['screens/ji/0.webp','screens/ji/4.webp','covers/arquitectura.webp','covers/dosier-tecnico.webp','screens/ji/7.webp'];
+ w.insertAdjacentHTML('beforeend',`<section class="sec"><h2>Explora <em>el proyecto.</em></h2><div class="category-grid">${P[p].tabs.map(([k,n],i)=>`<a href="#/${p}/${k}" ${k==='descubrir'||k==='inicio'?'data-discover="true"':''}><img src="${images[i]}" alt=""><span>${n}<b>↗</b></span></a>`).join('')}</div></section>`);
+ if(!room){$('.svc',w)?.remove();} const d=$('[data-discover]',w);if(d)d.onclick=e=>{e.preventDefault();$('.exact-hero',w)?.scrollIntoView({behavior:'smooth'});if(!room) $('.two',w)?.scrollIntoView({behavior:'smooth'})};
  }
- if(t==='departamentos'&&a===undefined){$$('.apps a',w).forEach((el,i)=>{el.insertAdjacentHTML('afterbegin',preview('screens/ji/'+i+'.webp',DEPTS[i][0]));});}
- if(t==='accesos'){$$('.links a',w).forEach((el,i)=>{const src=p==='vitola'?'screens/ji/0.webp':i===5?'screens/crm/0.webp':i===6?'screens/portal/0.webp':'screens/web/'+i+'.webp';el.insertAdjacentHTML('afterbegin',preview(src,'Vista de referencia del proyecto'));});}
- if(t==='pantallas'){w.insertAdjacentHTML('afterbegin',`<div class="gallery-heading"><p class="kick">VITOROOMS / Diseño de producto</p><h1>Explora cada <em>pantalla.</em></h1></div>`);}
- if(t==='ia'){w.insertAdjacentHTML('beforeend',`<div class="architecture-foot"><span>01 / Inteligencia</span><span>02 / Lógica empresarial</span><span>03 / Infraestructura</span></div>`);}
+ if(p==='vitorooms'&&t==='accesos'){$$('.links a',w).forEach((el,i)=>{if(i<5)el.insertAdjacentHTML('afterbegin',`<figure class="demo-shot"><img src="media/demos/${i+1}.png" alt="Captura completa de la demo ${i+1}"></figure>`);else el.insertAdjacentHTML('afterbegin',`<figure class="demo-shot other"><img src="screens/${i===5?'crm':'portal'}/0.webp" alt="Vista de la aplicación"></figure>`);});}
+ if(p==='vitola'&&t==='accesos'){$$('.links a',w).forEach((el,i)=>{if(i===0)el.insertAdjacentHTML('afterbegin',`<figure class="demo-shot other"><img src="screens/ji/0.webp" alt="Maqueta JiVitola"></figure>`);});} if(t==='departamentos'&&a===undefined)$$('.apps a',w).forEach((el,i)=>{el.insertAdjacentHTML('afterbegin',`<img class="area-image" src="screens/ji/${i}.webp" alt="">`);$('small',el)?.remove();});
 }
 /* ---------- rutas ---------- */
 function route(){const [,p,tab,a,b]=location.hash.split('/'),hero=document.getElementById('h');
@@ -152,7 +136,7 @@ function route(){const [,p,tab,a,b]=location.hash.split('/'),hero=document.getEl
  $('#sw').innerHTML=Object.entries(P).map(([k,x])=>`<a href="#/${k}" class="${k===p?'on':''}">${x.n}</a>`).join('');
  $('.dock').innerHTML=P[p].tabs.map(([k,n,i])=>`<a href="#/${p}/${k}" class="${k===t?'on':''}" ${k===t?'aria-current="page"':''}>${svg(I[i])}<span>${n}</span></a>`).join('');
  const key=`#/${p}/${t} ${t==='documentos'?'':[a,b].join('/')}`;
- if(key!==cur){cleanup();cleanup=()=>{};cur=key;V[p+'/'+t](a,b);enhance(p,t,a);view.scrollTo({top:0,behavior:'instant'})}
+ if(key!==cur){cleanup();cleanup=()=>{};cur=key;V[p+'/'+t](a,b);editorial(p,t,a);view.scrollTo({top:0,behavior:'instant'})}
  if(isDoc)openReader(p,a);else if(!reader.hidden)closeReader();find.hidden=true}
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(a)origin={x:e.clientX+'px',y:e.clientY+'px'}},true);
 addEventListener('hashchange',route);route();

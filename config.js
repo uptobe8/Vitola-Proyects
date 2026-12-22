@@ -1,7 +1,7 @@
 // ENLACES: pega aquí las direcciones de vuestras demos (entre las comillas).
 window.LINKS = {
-  jivitola: '',   // Demo JiVitola Suite V20
-  web1: '', web2: '', web3: '', web4: '', web5: '',   // Demos de la web pública VITOROOMS
+  jivitola: 'https://uptobe8.github.io/Vitola-Global/',   // Demo JiVitola Suite V20
+  web1: 'https://uptobe8.github.io/VitolaRooms/', web2: 'https://uptobe8.github.io/VitolaRooms/v2/', web3: 'https://uptobe8.github.io/VitolaRooms/v4/', web4: 'https://uptobe8.github.io/VitolaRooms/v5/', web5: 'https://uptobe8.github.io/VitolaRooms/v3/',   // Demos de la web pública VITOROOMS
   crm: '',        // Demo CRM VITOROOMS
   portal: '',     // Demo portal privado VITOROOMS
   vitolaglobal: 'https://vitolaglobal.com/'
